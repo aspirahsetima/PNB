@@ -157,14 +157,8 @@ main {
   width: fit-content;
 }
 
-/* GRADE ORIGINAL DAS OUTRAS SEÇÕES */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 12px;
-}
+/* FEED DE PUBLICAÇÕES */
 
-/* NOVO FEED: UMA PUBLICAÇÃO POR LINHA */
 .feed-list {
   display: flex;
   flex-direction: column;
@@ -177,7 +171,8 @@ main {
   min-width: 0;
 }
 
-/* FORMATO HORIZONTAL DAS PUBLICAÇÕES */
+/* PUBLICAÇÃO HORIZONTAL */
+
 .feed-list .post {
   display: grid;
   grid-template-columns: 190px minmax(0,1fr);
@@ -201,7 +196,8 @@ main {
   background: #111;
 }
 
-/* IMAGEM À ESQUERDA */
+/* IMAGEM OU VÍDEO À ESQUERDA */
+
 .feed-list .post-art {
   grid-column: 1;
   grid-row: 1 / -1;
@@ -217,7 +213,8 @@ main {
   object-fit: cover;
 }
 
-/* INFORMAÇÕES À DIREITA */
+/* TEXTO À DIREITA */
+
 .feed-list .post .tag,
 .feed-list .post h3,
 .feed-list .post p,
@@ -293,15 +290,6 @@ main {
   font-weight: bold;
 }
 
-.button {
-  display: inline-block;
-  background: var(--yellow);
-  color: #172d4b;
-  padding: 10px 15px;
-  text-decoration: none;
-  font-weight: bold;
-}
-
 footer {
   background: var(--blue);
   color: white;
@@ -314,7 +302,10 @@ footer a {
   color: var(--yellow);
 }
 
+/* CELULAR */
+
 @media(max-width:700px) {
+
   .container {
     margin: 0;
     border-width: 0;
@@ -328,15 +319,10 @@ footer a {
     font-size: 48px;
   }
 
-  .cards {
-    grid-template-columns: 1fr;
-  }
-
   nav a {
     padding: 10px;
   }
 
-  /* PUBLICAÇÕES NO CELULAR */
   .feed-list .post {
     grid-template-columns: 1fr;
   }
@@ -361,6 +347,7 @@ footer a {
     grid-column: 1;
   }
 }
+
 </style>
 </head>
 
@@ -380,10 +367,7 @@ footer a {
 
 <nav>
   <a href="#">INÍCIO</a>
-  <a href="#memes">MEMES</a>
-  <a href="#videos">VÍDEOS</a>
-  <a href="#noticias">NOTÍCIAS</a>
-  <a href="#curiosidades">CURIOSIDADES</a>
+  <a href="#publicacoes">PUBLICAÇÕES</a>
   <a href="#live">PNB LIVE</a>
 </nav>
 
@@ -393,10 +377,15 @@ footer a {
 
 <main>
 
+<!-- COLUNA PRINCIPAL -->
+
 <div>
+
+  <!-- DESTAQUES -->
 
   <section class="panel">
     <h2 class="panel-title">★ DESTAQUE DO PORTAL</h2>
+
     <div class="feature">
       <span class="tag">EDIÇÃO ESPECIAL</span>
       <h2>A internet antiga está de volta!</h2>
@@ -404,9 +393,11 @@ footer a {
     </div>
   </section>
 
-  <!-- PUBLICAÇÕES DO SUPABASE -->
+  <!-- FEED DE PUBLICAÇÕES -->
+
   <section class="panel" id="publicacoes">
     <h2 class="panel-title">📢 ÚLTIMAS PUBLICAÇÕES</h2>
+
     <div class="panel-body">
       <div id="feed" class="feed-list">
         <div class="feed-message">
@@ -416,56 +407,15 @@ footer a {
     </div>
   </section>
 
-  <section class="panel" id="memes">
-    <h2 class="panel-title">😂 CENTRAL DE MEMES</h2>
-    <div class="panel-body cards">
-
-      <article class="post">
-        <div class="post-art">🤣</div>
-        <h3>Memes da internet</h3>
-        <p>O melhor do humor para compartilhar.</p>
-        <a href="#publicacoes">Ver publicações »</a>
-      </article>
-
-      <article class="post">
-        <div class="post-art">🐸</div>
-        <h3>Memes clássicos</h3>
-        <p>Uma viagem pelos memes inesquecíveis.</p>
-        <a href="#publicacoes">Ver coleção »</a>
-      </article>
-
-    </div>
-  </section>
-
-  <section class="panel" id="videos">
-    <h2 class="panel-title">🎬 PNB VÍDEOS</h2>
-    <div class="panel-body">
-      <p>Seu espaço para vídeos engraçados, curiosidades e entretenimento.</p>
-      <p><strong>Confira as publicações mais recentes acima!</strong></p>
-    </div>
-  </section>
-
-  <section class="panel" id="noticias">
-    <h2 class="panel-title">📰 NOTÍCIAS E CURIOSIDADES</h2>
-    <div class="panel-body">
-      <p>Descobertas, histórias e novidades interessantes do mundo.</p>
-      <p><a href="#publicacoes">Ver últimas publicações »</a></p>
-    </div>
-  </section>
-
-  <section class="panel" id="curiosidades">
-    <h2 class="panel-title">🔎 VOCÊ SABIA?</h2>
-    <div class="panel-body">
-      <p>A internet já teve salas de bate-papo, fóruns, blogs pessoais e portais que marcaram gerações.</p>
-    </div>
-  </section>
-
 </div>
+
+<!-- MENU LATERAL PRESERVADO -->
 
 <aside>
 
   <section class="panel">
     <h2 class="panel-title">📡 SOBRE O PNB</h2>
+
     <div class="panel-body">
       <p>Um portal independente dedicado ao humor, à cultura digital e ao entretenimento.</p>
       <strong>Aqui a internet é nossa!</strong>
@@ -474,6 +424,7 @@ footer a {
 
   <section class="panel">
     <h2 class="panel-title">🔥 NAVEGUE PELO PORTAL</h2>
+
     <div class="panel-body">
       <div class="side-item">😂 Central de memes</div>
       <div class="side-item">🎬 Vídeos</div>
@@ -492,6 +443,7 @@ footer a {
 
   <section class="panel">
     <h2 class="panel-title">💬 MURAL DO VISITANTE</h2>
+
     <div class="panel-body">
       <p>Em breve você poderá deixar sua mensagem e interagir com a comunidade.</p>
     </div>
@@ -529,6 +481,7 @@ const feed = document.getElementById("feed");
 // VALIDAR LINKS
 
 function safeUrl(value) {
+
   try {
     const url = new URL(value);
 
@@ -538,6 +491,7 @@ function safeUrl(value) {
     ) {
       return url.href;
     }
+
   } catch (error) {}
 
   return null;
@@ -595,9 +549,11 @@ function createPost(post) {
   date.className = "post-date";
 
   if (post.created_at) {
+
     date.textContent = new Date(
       post.created_at
     ).toLocaleString("pt-BR");
+
   }
 
   article.appendChild(art);
@@ -608,6 +564,7 @@ function createPost(post) {
   if (mediaUrl && post.media_type === "video") {
 
     const link = document.createElement("a");
+
     link.href = mediaUrl;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
