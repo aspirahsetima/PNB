@@ -3,213 +3,208 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Administração | PNB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PNB | Administração</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root {
-  --navy:#101d3a;
-  --blue:#18366c;
-  --yellow:#ffdc45;
-  --red:#d93636;
-  --bg:#e9edf5;
-  --white:#fff;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:var(--bg);
-  color:#17233d;
-  font-family:Arial,sans-serif;
-}
-header {
-  background:var(--navy);
-  color:white;
-  padding:20px 28px;
-  border-bottom:5px solid var(--yellow);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-.logo {font-size:30px;font-weight:900}
-.logo span {color:var(--yellow)}
-header small {color:#cbd5e8}
-.layout {display:flex;min-height:calc(100vh - 80px)}
-aside {
-  width:235px;
-  background:#172747;
-  color:white;
-  padding:22px 14px;
-}
-aside h3 {color:var(--yellow);font-size:12px}
-nav button {
-  display:block;
-  width:100%;
-  border:0;
-  background:transparent;
-  color:white;
-  text-align:left;
-  padding:13px;
-  margin:4px 0;
-  border-radius:5px;
-  cursor:pointer;
-  font-size:14px;
-}
-nav button:hover,nav button.active {background:#29436e}
-main {flex:1;padding:30px;min-width:0}
-h1 {margin-top:0}
-.welcome {color:#64718a;margin-bottom:25px}
-.stats {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
-  gap:15px;
-}
-.card,.panel {
-  background:white;
-  padding:22px;
-  border-radius:8px;
-  box-shadow:0 2px 9px #18294b12;
-}
-.card strong {display:block;font-size:28px;color:var(--blue);margin-top:8px}
-.panel {margin-top:22px}
-.panel h2 {margin-top:0;font-size:19px}
-button.primary {
-  background:var(--red);
-  color:white;
-  border:0;
-  padding:12px 18px;
-  border-radius:5px;
-  cursor:pointer;
-  font-weight:bold;
-}
-input,textarea,select {
-  width:100%;
-  padding:12px;
-  border:1px solid #ccd3df;
-  border-radius:5px;
-  margin:7px 0 15px;
-  font:inherit;
-}
-textarea {min-height:130px;resize:vertical}
-label {font-size:13px;font-weight:bold}
-.view {display:none}
-.view.active {display:block}
-.notice {background:#fff6d7;padding:13px;border-left:4px solid var(--yellow);font-size:13px}
-footer {text-align:center;color:#8993a5;font-size:12px;margin-top:35px}
-@media(max-width:700px){
- .layout{display:block}
- aside{width:100%}
- nav{display:grid;grid-template-columns:repeat(2,1fr)}
- main{padding:18px}
- header{padding:15px}
-}
+*{box-sizing:border-box}
+body{margin:0;background:#e9edf5;color:#17233d;font-family:Arial,sans-serif}
+header{background:#101d3a;color:white;padding:20px 25px;border-bottom:5px solid #ffdc45;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:28px;font-weight:900}.logo span{color:#ffdc45}
+main{max-width:950px;margin:35px auto;padding:15px}
+.panel{background:white;padding:25px;border-radius:9px;box-shadow:0 3px 12px #18294b12;margin-bottom:20px}
+h1,h2{margin-top:0}
+input,textarea,select{display:block;width:100%;padding:13px;margin:8px 0 17px;border:1px solid #ccd3df;border-radius:5px;font:inherit}
+textarea{min-height:130px}
+label{font-weight:bold;font-size:14px}
+button{padding:12px 18px;border:0;border-radius:5px;background:#d93636;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#18366c}
+button:disabled{opacity:.6}
+#dashboard,#login{display:none}
+.notice{padding:13px;background:#fff6d7;border-left:4px solid #ffdc45;margin:15px 0}
+#message{margin-top:12px;font-size:14px}
+footer{text-align:center;color:#8993a5;padding:25px}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">PNB<span>.</span> <small>ADMIN</small></div>
-  <small>Portal Nostalgia Brasileira</small>
+  <div class="logo">PNB<span>.</span> ADMIN</div>
+  <span>Portal Nostalgia Brasileira</span>
 </header>
-<div class="layout">
-<aside>
-  <h3>PAINEL DE CONTROLE</h3>
-  <nav>
-    <button class="active" onclick="showView('home',this)">▦ Visão geral</button>
-    <button onclick="showView('posts',this)">▤ Publicações</button>
-    <button onclick="showView('members',this)">♙ Membros</button>
-    <button onclick="showView('live',this)">◉ PNB Live</button>
-    <button onclick="showView('design',this)">✎ Personalização</button>
-    <button onclick="showView('settings',this)">⚙ Configurações</button>
-  </nav>
-  <button onclick="logout()" style="margin-top:25px">Sair</button>
-</aside>
+
 <main>
-<section id="home" class="view active">
-  <h1>Visão geral</h1>
-  <p class="welcome">Bem-vindo à administração do PNB.</p>
-  <div class="stats">
-    <div class="card">Publicações<strong>—</strong></div>
-    <div class="card">Membros<strong>—</strong></div>
-    <div class="card">Comentários<strong>—</strong></div>
-  </div>
-  <div class="panel">
-    <h2>Central administrativa</h2>
-    <p>Seu portal está sendo construído. Aqui ficará o controle de todo o PNB.</p>
-    <div class="notice">Primeira versão do painel visual. As funções serão conectadas ao banco de dados nas próximas etapas.</div>
-  </div>
+<section id="loading" class="panel">
+  Verificando acesso ao painel...
 </section>
 
-<section id="posts" class="view">
-  <h1>Publicações</h1>
+<section id="login" class="panel">
+  <h1>🔐 Acesso administrativo</h1>
+  <p>Entre com sua conta de administrador do PNB.</p>
+  <form id="loginForm">
+    <label>E-mail</label>
+    <input id="email" type="email" required placeholder="Seu e-mail">
+    <label>Senha</label>
+    <input id="password" type="password" required placeholder="Sua senha">
+    <button type="submit">Entrar no painel</button>
+  </form>
+  <p id="loginMessage" role="status"></p>
+</section>
+
+<section id="dashboard">
+  <h1>Central administrativa</h1>
+  <p>Bem-vindo à administração do PNB!</p>
+
   <div class="panel">
-    <h2>Nova publicação</h2>
+    <h2>📰 Nova publicação</h2>
     <form id="postForm">
       <label>Título</label>
-      <input id="postTitle" required placeholder="Título da publicação">
+      <input id="title" required placeholder="Título da publicação">
+
       <label>Categoria</label>
-      <select id="postCategory">
-        <option>Notícias</option><option>Memes</option>
-        <option>Curiosidades</option><option>Vídeos</option>
+      <select id="category">
+        <option>Notícias</option>
+        <option>Memes</option>
+        <option>Curiosidades</option>
+        <option>Vídeos</option>
         <option>Entretenimento</option>
       </select>
+
       <label>Conteúdo</label>
-      <textarea id="postContent" placeholder="Escreva aqui..."></textarea>
-      <label>URL da imagem ou vídeo</label>
-      <input id="postMedia" type="url" placeholder="https://...">
-      <button class="primary" type="submit">Publicar</button>
+      <textarea id="content" placeholder="Escreva sua publicação..."></textarea>
+
+      <label>Link de imagem ou vídeo (opcional)</label>
+      <input id="media" type="url" placeholder="https://...">
+
+      <button type="submit">Publicar no PNB</button>
     </form>
-    <p id="postMessage"></p>
+    <p id="postMessage" role="status"></p>
   </div>
-</section>
 
-<section id="members" class="view">
-  <h1>Membros</h1>
   <div class="panel">
-    <h2>Comunidade PNB</h2>
-    <p>Em breve: lista de usuários, perfis, permissões e moderação.</p>
+    <h2>⚙ Administração</h2>
+    <p>Você está autenticado como administrador.</p>
+    <div class="notice">Esta é a primeira etapa funcional. Os demais módulos serão construídos depois.</div>
+    <button class="secondary" id="logout">Sair da conta</button>
   </div>
 </section>
-
-<section id="live" class="view">
-  <h1>PNB Live</h1>
-  <div class="panel">
-    <h2>Central de transmissões</h2>
-    <p>Em breve: gerenciamento de transmissões e vídeos ao vivo.</p>
-  </div>
-</section>
-
-<section id="design" class="view">
-  <h1>Personalização</h1>
-  <div class="panel">
-    <h2>Identidade visual</h2>
-    <p>Em breve: logotipo, cores, menus, banners e organização da página inicial.</p>
-  </div>
-</section>
-
-<section id="settings" class="view">
-  <h1>Configurações</h1>
-  <div class="panel">
-    <h2>Configurações gerais</h2>
-    <p>Em breve: configurações do portal e gerenciamento administrativo.</p>
-  </div>
-</section>
-<footer>PNB — Portal Nostalgia Brasileira © 2026</footer>
 </main>
-</div>
+
+<footer>PNB — Portal Nostalgia Brasileira © 2026</footer>
+
 <script>
-function showView(id,button) {
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-  button.classList.add('active');
+const SUPABASE_URL = 'https://kdjdmqsotfhnbarmmsqg.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_gcioxLTTlIPz5P_si_WugA_R3SCgqo1';
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const loading = document.getElementById('loading');
+const login = document.getElementById('login');
+const dashboard = document.getElementById('dashboard');
+
+function showLogin(message = '') {
+  loading.style.display = 'none';
+  dashboard.style.display = 'none';
+  login.style.display = 'block';
+  document.getElementById('loginMessage').textContent = message;
 }
-function logout() {
-  alert('O login será conectado ao Supabase na próxima etapa.');
+
+function showDashboard() {
+  loading.style.display = 'none';
+  login.style.display = 'none';
+  dashboard.style.display = 'block';
 }
-document.getElementById('postForm').addEventListener('submit',function(e){
-  e.preventDefault();
-  document.getElementById('postMessage').textContent =
-    'O formulário visual está pronto. A conexão para salvar publicações será implementada na próxima etapa.';
+
+async function verifyAccess() {
+  const {data: {session}} = await db.auth.getSession();
+
+  if (!session) {
+    showLogin();
+    return;
+  }
+
+  const {data, error} = await db.rpc('is_admin');
+
+  if (error || data !== true) {
+    await db.auth.signOut();
+    showLogin('Esta conta não possui permissão de administrador.');
+    return;
+  }
+
+  showDashboard();
+}
+
+document.getElementById('loginForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const button = event.submitter;
+  button.disabled = true;
+  button.textContent = 'Verificando...';
+
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+
+  const {error} = await db.auth.signInWithPassword({email, password});
+
+  button.disabled = false;
+  button.textContent = 'Entrar no painel';
+
+  if (error) {
+    document.getElementById('loginMessage').textContent =
+      'Não foi possível entrar: ' + error.message;
+    return;
+  }
+
+  await verifyAccess();
 });
+
+document.getElementById('postForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const message = document.getElementById('postMessage');
+  message.textContent = 'Salvando publicação...';
+
+  const {data: {user}} = await db.auth.getUser();
+
+  if (!user) {
+    message.textContent = 'Sua sessão expirou. Entre novamente.';
+    showLogin();
+    return;
+  }
+
+  const title = document.getElementById('title').value.trim();
+  const content = document.getElementById('content').value.trim();
+  const category = document.getElementById('category').value;
+  const media = document.getElementById('media').value.trim();
+
+  const {error} = await db.from('posts').insert({
+    title,
+    content,
+    category,
+    media_url: media || null,
+    media_type: media ? 'image' : 'none',
+    status: 'published',
+    author_id: user.id
+  });
+
+  if (error) {
+    message.textContent = 'Erro ao publicar: ' + error.message;
+    return;
+  }
+
+  message.textContent = 'Publicação salva com sucesso!';
+  event.target.reset();
+});
+
+document.getElementById('logout').addEventListener('click', async () => {
+  await db.auth.signOut();
+  showLogin('Você saiu da administração.');
+});
+
+db.auth.onAuthStateChange((event, session) => {
+  if (event === 'SIGNED_OUT') showLogin();
+});
+
+verifyAccess();
 </script>
 </body>
 </html>
