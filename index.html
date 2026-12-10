@@ -41,6 +41,8 @@ a {
   box-shadow: 5px 5px 0 #000;
 }
 
+/* CABEÇALHO */
+
 header {
   background: linear-gradient(120deg,#10213d,#24538a);
   color: white;
@@ -78,6 +80,8 @@ header {
   font-weight: bold;
 }
 
+/* MENU */
+
 nav {
   background: var(--blue2);
   display: flex;
@@ -99,12 +103,16 @@ nav a:hover {
   color: #142b49;
 }
 
+/* FAIXA DE AVISOS */
+
 .ticker {
   background: var(--yellow);
   padding: 10px 15px;
   font-weight: bold;
   border-bottom: 2px solid #c99b1d;
 }
+
+/* ESTRUTURA PRINCIPAL */
 
 main {
   display: grid;
@@ -130,6 +138,8 @@ main {
 .panel-body {
   padding: 14px;
 }
+
+/* DESTAQUES */
 
 .feature {
   background: #183b65;
@@ -165,75 +175,65 @@ main {
   gap: 12px;
 }
 
+/* CADA PUBLICAÇÃO */
+
 .post {
   border: 1px solid #c1c7ce;
   background: #fafafa;
   min-width: 0;
-}
-
-/* PUBLICAÇÃO HORIZONTAL */
-
-.feed-list .post {
-  display: grid;
-  grid-template-columns: 190px minmax(0,1fr);
+  display: flex;
+  flex-direction: row;
   align-items: stretch;
+  overflow: hidden;
 }
+
+/* IMAGEM OU VÍDEO À ESQUERDA */
 
 .post-art {
-  background: #dce5ef;
-  min-height: 115px;
+  flex: 0 0 190px;
+  width: 190px;
+  min-height: 150px;
   display: grid;
   place-items: center;
+  background: #dce5ef;
   font-size: 43px;
   overflow: hidden;
 }
 
 .post-art img,
 .post-art video {
-  width: 100%;
-  max-height: 260px;
-  object-fit: contain;
-  background: #111;
-}
-
-/* IMAGEM OU VÍDEO À ESQUERDA */
-
-.feed-list .post-art {
-  grid-column: 1;
-  grid-row: 1 / -1;
-  min-height: 150px;
-}
-
-.feed-list .post-art img,
-.feed-list .post-art video {
+  display: block;
   width: 100%;
   height: 100%;
   min-height: 150px;
   max-height: 220px;
   object-fit: cover;
+  background: #111;
 }
 
-/* TEXTO À DIREITA */
+/* CONTEÚDO À DIREITA */
 
-.feed-list .post .tag,
-.feed-list .post h3,
-.feed-list .post p,
-.feed-list .post a,
-.feed-list .post-date {
-  grid-column: 2;
+.post-content {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
-.feed-list .post .tag {
-  margin: 12px 12px 0;
+.post-content .tag {
+  margin: 0 0 5px;
 }
 
 .post h3 {
-  margin: 10px;
+  margin: 5px 0 10px;
   color: var(--blue);
+  font-size: 18px;
 }
 
 .post p {
-  margin: 10px;
+  margin: 8px 0;
   line-height: 1.5;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
@@ -241,14 +241,14 @@ main {
 
 .post a {
   display: block;
-  margin: 10px;
+  margin: 10px 0;
   font-weight: bold;
 }
 
 .post-date {
   color: #777;
   font-size: 10px;
-  margin: 10px;
+  margin-top: 12px;
 }
 
 .feed-message {
@@ -260,6 +260,8 @@ main {
   line-height: 1.6;
 }
 
+/* MENU LATERAL */
+
 .side-item {
   padding: 10px 0;
   border-bottom: 1px dashed #aaa;
@@ -268,6 +270,8 @@ main {
 .side-item:last-child {
   border: 0;
 }
+
+/* PNB LIVE */
 
 .live-box {
   background: #202020;
@@ -289,6 +293,8 @@ main {
   font-size: 18px;
   font-weight: bold;
 }
+
+/* RODAPÉ */
 
 footer {
   background: var(--blue);
@@ -323,28 +329,22 @@ footer a {
     padding: 10px;
   }
 
-  .feed-list .post {
-    grid-template-columns: 1fr;
+  .post {
+    flex-direction: column;
   }
 
-  .feed-list .post-art {
-    grid-column: 1;
-    grid-row: auto;
-    min-height: 160px;
+  .post-art {
+    flex: none;
+    width: 100%;
+    height: 180px;
+    min-height: 180px;
   }
 
-  .feed-list .post-art img,
-  .feed-list .post-art video {
-    min-height: 160px;
+  .post-art img,
+  .post-art video {
+    height: 180px;
+    min-height: 180px;
     max-height: 240px;
-  }
-
-  .feed-list .post .tag,
-  .feed-list .post h3,
-  .feed-list .post p,
-  .feed-list .post a,
-  .feed-list .post-date {
-    grid-column: 1;
   }
 }
 
@@ -355,21 +355,28 @@ footer a {
 
 <div class="container">
 
+<!-- CABEÇALHO -->
+
 <header>
   <div class="brand">
     <div>
       <h1 class="logo">PNB</h1>
       <p class="slogan">PORTAL NOSTALGIA BRASILEIRA</p>
     </div>
+
     <div class="status">● PORTAL ONLINE</div>
   </div>
 </header>
+
+<!-- MENU PRINCIPAL -->
 
 <nav>
   <a href="#">INÍCIO</a>
   <a href="#publicacoes">PUBLICAÇÕES</a>
   <a href="#live">PNB LIVE</a>
 </nav>
+
+<!-- AVISO -->
 
 <div class="ticker">
   ★ BEM-VINDO AO PNB! ★ A INTERNET COMO NOS VELHOS TEMPOS!
@@ -384,79 +391,113 @@ footer a {
   <!-- DESTAQUES -->
 
   <section class="panel">
+
     <h2 class="panel-title">★ DESTAQUE DO PORTAL</h2>
 
     <div class="feature">
       <span class="tag">EDIÇÃO ESPECIAL</span>
+
       <h2>A internet antiga está de volta!</h2>
+
       <p>Memes, vídeos, descobertas e entretenimento em um só lugar.</p>
     </div>
+
   </section>
 
-  <!-- FEED DE PUBLICAÇÕES -->
+  <!-- PUBLICAÇÕES -->
 
   <section class="panel" id="publicacoes">
+
     <h2 class="panel-title">📢 ÚLTIMAS PUBLICAÇÕES</h2>
 
     <div class="panel-body">
+
       <div id="feed" class="feed-list">
+
         <div class="feed-message">
           Carregando publicações do PNB...
         </div>
+
       </div>
+
     </div>
+
   </section>
 
 </div>
 
-<!-- MENU LATERAL PRESERVADO -->
+<!-- MENU LATERAL -->
 
 <aside>
 
   <section class="panel">
+
     <h2 class="panel-title">📡 SOBRE O PNB</h2>
 
     <div class="panel-body">
+
       <p>Um portal independente dedicado ao humor, à cultura digital e ao entretenimento.</p>
+
       <strong>Aqui a internet é nossa!</strong>
+
     </div>
+
   </section>
 
   <section class="panel">
+
     <h2 class="panel-title">🔥 NAVEGUE PELO PORTAL</h2>
 
     <div class="panel-body">
+
       <div class="side-item">😂 Central de memes</div>
       <div class="side-item">🎬 Vídeos</div>
       <div class="side-item">📰 Notícias</div>
       <div class="side-item">🔎 Curiosidades</div>
       <div class="side-item">📺 PNB Live</div>
+
     </div>
+
   </section>
 
   <section class="panel live-box" id="live">
+
     <h2>🔴 PNB LIVE</h2>
+
     <div class="live-screen">EM BREVE</div>
+
     <p>Nosso espaço para transmissões ao vivo!</p>
+
     <span class="tag">TRANSMISSÕES</span>
+
   </section>
 
   <section class="panel">
+
     <h2 class="panel-title">💬 MURAL DO VISITANTE</h2>
 
     <div class="panel-body">
+
       <p>Em breve você poderá deixar sua mensagem e interagir com a comunidade.</p>
+
     </div>
+
   </section>
 
 </aside>
 
 </main>
 
+<!-- RODAPÉ -->
+
 <footer>
+
   <strong>PNB — PORTAL NOSTALGIA BRASILEIRA</strong>
+
   <p>A internet como nos velhos tempos!</p>
+
   <small>© 2026 PNB. Todos os direitos reservados.</small>
+
 </footer>
 
 </div>
@@ -483,6 +524,7 @@ const feed = document.getElementById("feed");
 function safeUrl(value) {
 
   try {
+
     const url = new URL(value);
 
     if (
@@ -504,6 +546,8 @@ function createPost(post) {
   const article = document.createElement("article");
   article.className = "post";
 
+  // IMAGEM OU VÍDEO
+
   const art = document.createElement("div");
   art.className = "post-art";
 
@@ -514,6 +558,7 @@ function createPost(post) {
   if (mediaUrl && post.media_type === "image") {
 
     const img = document.createElement("img");
+
     img.src = mediaUrl;
     img.alt = post.title || "Imagem da publicação";
     img.loading = "lazy";
@@ -523,6 +568,7 @@ function createPost(post) {
   } else if (mediaUrl && post.media_type === "video") {
 
     const video = document.createElement("video");
+
     video.src = mediaUrl;
     video.controls = true;
     video.preload = "metadata";
@@ -534,6 +580,11 @@ function createPost(post) {
     art.textContent = "📢";
 
   }
+
+  // CONTEÚDO DA PUBLICAÇÃO
+
+  const contentBox = document.createElement("div");
+  contentBox.className = "post-content";
 
   const category = document.createElement("span");
   category.className = "tag";
@@ -556,10 +607,11 @@ function createPost(post) {
 
   }
 
-  article.appendChild(art);
-  article.appendChild(category);
-  article.appendChild(title);
-  article.appendChild(content);
+  // MONTAR CONTEÚDO
+
+  contentBox.appendChild(category);
+  contentBox.appendChild(title);
+  contentBox.appendChild(content);
 
   if (mediaUrl && post.media_type === "video") {
 
@@ -570,10 +622,16 @@ function createPost(post) {
     link.rel = "noopener noreferrer";
     link.textContent = "Abrir vídeo »";
 
-    article.appendChild(link);
+    contentBox.appendChild(link);
+
   }
 
-  article.appendChild(date);
+  contentBox.appendChild(date);
+
+  // MONTAR PUBLICAÇÃO
+
+  article.appendChild(art);
+  article.appendChild(contentBox);
 
   return article;
 }
@@ -607,16 +665,21 @@ async function loadPosts() {
     if (!data || data.length === 0) {
 
       const message = document.createElement("div");
+
       message.className = "feed-message";
+
       message.textContent =
         "Ainda não temos publicações por aqui. Volte em breve!";
 
       feed.appendChild(message);
+
       return;
     }
 
     data.forEach(post => {
+
       feed.appendChild(createPost(post));
+
     });
 
   } catch (error) {
@@ -624,13 +687,17 @@ async function loadPosts() {
     feed.replaceChildren();
 
     const message = document.createElement("div");
+
     message.className = "feed-message";
+
     message.textContent =
       "Não foi possível carregar as publicações. Erro: " +
       error.message;
 
     feed.appendChild(message);
+
   }
+
 }
 
 // INICIAR PORTAL
