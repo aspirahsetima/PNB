@@ -17,7 +17,9 @@
   --paper: #e5e1d5;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -27,14 +29,16 @@ body {
   font-size: 13px;
 }
 
-a { color: #174e91; }
+a {
+  color: #174e91;
+}
 
 .container {
   max-width: 1120px;
   margin: 20px auto;
   background: var(--paper);
   border: 3px solid var(--blue);
-  box-shadow: 5px 5px 0 #080311;
+  box-shadow: 5px 5px 0 #000;
 }
 
 header {
@@ -61,7 +65,10 @@ header {
   margin: 0;
 }
 
-.slogan { margin: 0; color: #e0eaff; }
+.slogan {
+  margin: 0;
+  color: #e0eaff;
+}
 
 .status {
   background: #153b2c;
@@ -120,7 +127,9 @@ main {
   font-size: 14px;
 }
 
-.panel-body { padding: 14px; }
+.panel-body {
+  padding: 14px;
+}
 
 .feature {
   background: #183b65;
@@ -133,7 +142,10 @@ main {
   background-image: linear-gradient(0deg,#10213d,transparent);
 }
 
-.feature h2 { font-size: 26px; margin: 10px 0; }
+.feature h2 {
+  font-size: 26px;
+  margin: 10px 0;
+}
 
 .tag {
   display: inline-block;
@@ -174,12 +186,16 @@ main {
   background: #111;
 }
 
-.post h3 { margin: 10px; color: var(--blue); }
+.post h3 {
+  margin: 10px;
+  color: var(--blue);
+}
 
 .post p {
   margin: 10px;
   line-height: 1.5;
   overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 .post a {
@@ -201,6 +217,7 @@ main {
   color: #42536a;
   border: 1px dashed #9ca8b5;
   line-height: 1.6;
+  grid-column: 1 / -1;
 }
 
 .side-item {
@@ -208,7 +225,9 @@ main {
   border-bottom: 1px dashed #aaa;
 }
 
-.side-item:last-child { border: 0; }
+.side-item:last-child {
+  border: 0;
+}
 
 .live-box {
   background: #202020;
@@ -217,7 +236,9 @@ main {
   padding: 22px 12px;
 }
 
-.live-box h2 { color: #ff5555; }
+.live-box h2 {
+  color: #ff5555;
+}
 
 .live-screen {
   background: #080808;
@@ -246,19 +267,37 @@ footer {
   border-top: 5px solid var(--yellow);
 }
 
-footer a { color: var(--yellow); }
+footer a {
+  color: var(--yellow);
+}
 
 @media(max-width:700px) {
-  .container { margin: 0; border-width: 0; }
-  main { grid-template-columns: 1fr; }
-  .logo { font-size: 48px; }
-  .cards { grid-template-columns: 1fr; }
-  nav a { padding: 10px; }
+  .container {
+    margin: 0;
+    border-width: 0;
+  }
+
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  .logo {
+    font-size: 48px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  nav a {
+    padding: 10px;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
 <header>
@@ -285,6 +324,7 @@ footer a { color: var(--yellow); }
 </div>
 
 <main>
+
 <div>
 
   <section class="panel">
@@ -296,12 +336,14 @@ footer a { color: var(--yellow); }
     </div>
   </section>
 
-  <!-- PUBLICAÇÕES DO SUPABASE -->
+  <!-- PUBLICAÇÕES REAIS DO PAINEL -->
   <section class="panel" id="publicacoes">
     <h2 class="panel-title">📢 ÚLTIMAS PUBLICAÇÕES</h2>
     <div class="panel-body">
       <div id="feed" class="cards">
-        <div class="feed-message">Carregando publicações do PNB...</div>
+        <div class="feed-message">
+          Carregando publicações do PNB...
+        </div>
       </div>
     </div>
   </section>
@@ -309,18 +351,21 @@ footer a { color: var(--yellow); }
   <section class="panel" id="memes">
     <h2 class="panel-title">😂 CENTRAL DE MEMES</h2>
     <div class="panel-body cards">
+
       <article class="post">
         <div class="post-art">🤣</div>
         <h3>Memes da internet</h3>
         <p>O melhor do humor para compartilhar.</p>
         <a href="#publicacoes">Ver publicações »</a>
       </article>
+
       <article class="post">
         <div class="post-art">🐸</div>
         <h3>Memes clássicos</h3>
         <p>Uma viagem pelos memes inesquecíveis.</p>
         <a href="#publicacoes">Ver coleção »</a>
       </article>
+
     </div>
   </section>
 
@@ -350,6 +395,7 @@ footer a { color: var(--yellow); }
 </div>
 
 <aside>
+
   <section class="panel">
     <h2 class="panel-title">📡 SOBRE O PNB</h2>
     <div class="panel-body">
@@ -382,7 +428,9 @@ footer a { color: var(--yellow); }
       <p>Em breve você poderá deixar sua mensagem e interagir com a comunidade.</p>
     </div>
   </section>
+
 </aside>
+
 </main>
 
 <footer>
@@ -394,95 +442,130 @@ footer a { color: var(--yellow); }
 </div>
 
 <script>
-  // CONEXÃO COM O SUPABASE
-  const SUPABASE_URL = "https://kdjdmqsotfhnbarmmsqg.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_gcioxLTTlIPz5P_si_WugA_R3SCgqo1";
 
-  const db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
+// CONEXÃO COM SUPABASE
 
-  const feed = document.getElementById("feed");
+const SUPABASE_URL =
+  "https://kdjdmqsotfhnbarmmsqg.supabase.co";
 
-  function safeUrl(value) {
-    try {
-      const url = new URL(value);
-      if (url.protocol === "https:" || url.protocol === "http:") {
-        return url.href;
-      }
-    } catch (error) {}
-    return null;
+const SUPABASE_KEY =
+  "sb_publishable_gcioxLTTlIPz5P_si_WugA_R3SCgqo1";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const feed = document.getElementById("feed");
+
+// VALIDAR LINKS
+
+function safeUrl(value) {
+  try {
+    const url = new URL(value);
+
+    if (
+      url.protocol === "https:" ||
+      url.protocol === "http:"
+    ) {
+      return url.href;
+    }
+  } catch (error) {}
+
+  return null;
+}
+
+// CRIAR PUBLICAÇÃO
+
+function createPost(post) {
+
+  const article = document.createElement("article");
+  article.className = "post";
+
+  const art = document.createElement("div");
+  art.className = "post-art";
+
+  const mediaUrl = post.media_url
+    ? safeUrl(post.media_url)
+    : null;
+
+  if (mediaUrl && post.media_type === "image") {
+
+    const img = document.createElement("img");
+    img.src = mediaUrl;
+    img.alt = post.title || "Imagem da publicação";
+    img.loading = "lazy";
+
+    art.appendChild(img);
+
+  } else if (mediaUrl && post.media_type === "video") {
+
+    const video = document.createElement("video");
+    video.src = mediaUrl;
+    video.controls = true;
+    video.preload = "metadata";
+
+    art.appendChild(video);
+
+  } else {
+
+    art.textContent = "📢";
+
   }
 
-  function createPost(post) {
-    const article = document.createElement("article");
-    article.className = "post";
+  const category = document.createElement("span");
+  category.className = "tag";
+  category.textContent = post.category || "Geral";
 
-    const art = document.createElement("div");
-    art.className = "post-art";
+  const title = document.createElement("h3");
+  title.textContent = post.title || "Sem título";
 
-    const mediaUrl = post.media_url ? safeUrl(post.media_url) : null;
+  const content = document.createElement("p");
+  content.textContent = post.content || "";
 
-    if (mediaUrl && post.media_type === "image") {
-      const img = document.createElement("img");
-      img.src = mediaUrl;
-      img.alt = post.title || "Imagem da publicação";
-      img.loading = "lazy";
-      art.appendChild(img);
-    } else if (mediaUrl && post.media_type === "video") {
-      const video = document.createElement("video");
-      video.src = mediaUrl;
-      video.controls = true;
-      video.preload = "metadata";
-      art.appendChild(video);
-    } else {
-      art.textContent = "📢";
-    }
+  const date = document.createElement("div");
+  date.className = "post-date";
 
-    const category = document.createElement("span");
-    category.className = "tag";
-    category.textContent = post.category || "Geral";
-
-    const title = document.createElement("h3");
-    title.textContent = post.title || "Sem título";
-
-    const content = document.createElement("p");
-    content.textContent = post.content || "";
-
-    const date = document.createElement("div");
-    date.className = "post-date";
-
-    if (post.created_at) {
-      date.textContent = new Date(post.created_at).toLocaleString("pt-BR");
-    }
-
-    article.appendChild(art);
-    article.appendChild(category);
-    article.appendChild(title);
-    article.appendChild(content);
-
-    if (mediaUrl && post.media_type === "video") {
-      const link = document.createElement("a");
-      link.href = mediaUrl;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "Abrir vídeo »";
-      article.appendChild(link);
-    }
-
-    article.appendChild(date);
-
-    return article;
+  if (post.created_at) {
+    date.textContent = new Date(
+      post.created_at
+    ).toLocaleString("pt-BR");
   }
 
-  async function loadPosts() {
-    feed.replaceChildren();
+  article.appendChild(art);
+  article.appendChild(category);
+  article.appendChild(title);
+  article.appendChild(content);
 
-    const loading = document.createElement("div");
-    loading.className = "feed-message";
-    loading.textContent = "Carregando publicações do PNB...";
-    feed.appendChild(loading);
+  if (mediaUrl && post.media_type === "video") {
+
+    const link = document.createElement("a");
+    link.href = mediaUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Abrir vídeo »";
+
+    article.appendChild(link);
+  }
+
+  article.appendChild(date);
+
+  return article;
+}
+
+// CARREGAR PUBLICAÇÕES
+
+async function loadPosts() {
+
+  feed.replaceChildren();
+
+  const loading = document.createElement("div");
+  loading.className = "feed-message";
+  loading.textContent = "Carregando publicações do PNB...";
+
+  feed.appendChild(loading);
+
+  try {
 
     const { data, error } = await db
       .from("posts")
@@ -491,20 +574,13 @@ footer a { color: var(--yellow); }
       .order("created_at", { ascending: false });
 
     if (error) {
-      feed.replaceChildren();
-
-      const message = document.createElement("div");
-      message.className = "feed-message";
-      message.textContent =
-        "Não foi possível carregar as publicações. Erro: " + error.message;
-
-      feed.appendChild(message);
-      return;
+      throw error;
     }
 
     feed.replaceChildren();
 
     if (!data || data.length === 0) {
+
       const message = document.createElement("div");
       message.className = "feed-message";
       message.textContent =
@@ -517,9 +593,25 @@ footer a { color: var(--yellow); }
     data.forEach(post => {
       feed.appendChild(createPost(post));
     });
-  }
 
-  loadPosts();
+  } catch (error) {
+
+    feed.replaceChildren();
+
+    const message = document.createElement("div");
+    message.className = "feed-message";
+    message.textContent =
+      "Não foi possível carregar as publicações. Erro: " +
+      error.message;
+
+    feed.appendChild(message);
+  }
+}
+
+// INICIAR PORTAL
+
+loadPosts();
+
 </script>
 
 </body>
