@@ -7,23 +7,148 @@
 <title>PNB | Administração</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#e9edf5;color:#17233d;font-family:Arial,sans-serif}
-header{background:#101d3a;color:white;padding:20px 25px;border-bottom:5px solid #ffdc45;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:28px;font-weight:900}.logo span{color:#ffdc45}
-main{max-width:950px;margin:35px auto;padding:15px}
-.panel{background:white;padding:25px;border-radius:9px;box-shadow:0 3px 12px #18294b12;margin-bottom:20px}
-h1,h2{margin-top:0}
-input,textarea,select{display:block;width:100%;padding:13px;margin:8px 0 17px;border:1px solid #ccd3df;border-radius:5px;font:inherit}
-textarea{min-height:130px}
-label{font-weight:bold;font-size:14px}
-button{padding:12px 18px;border:0;border-radius:5px;background:#d93636;color:white;font-weight:bold;cursor:pointer}
-button.secondary{background:#18366c}
-button:disabled{opacity:.6}
-#dashboard,#login{display:none}
-.notice{padding:13px;background:#fff6d7;border-left:4px solid #ffdc45;margin:15px 0}
-#message{margin-top:12px;font-size:14px}
-footer{text-align:center;color:#8993a5;padding:25px}
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --purple-dark: #211039;
+  --purple: #54228a;
+  --violet: #8244c7;
+  --lilac: #c9a3f4;
+  --pink: #edb8ef;
+  --yellow: #ffe36b;
+  --background: #eadcf8;
+  --white: #fffaff;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top right, #d9b7f5, transparent 40%),
+    var(--background);
+  color: var(--purple-dark);
+  font-family: Verdana, Arial, sans-serif;
+}
+
+header {
+  background: linear-gradient(90deg, #291044, #6832a0, #3b175e);
+  color: white;
+  padding: 20px 25px;
+  border-bottom: 5px solid var(--yellow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px #35164e44;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 900;
+  text-shadow: 2px 2px #1b0b2c;
+}
+
+.logo span {
+  color: var(--yellow);
+}
+
+main {
+  max-width: 950px;
+  margin: 35px auto;
+  padding: 15px;
+}
+
+.panel {
+  background: var(--white);
+  padding: 25px;
+  border: 2px solid #c5a0e9;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px #54228a22;
+  margin-bottom: 20px;
+}
+
+h1, h2 {
+  color: #59258b;
+  text-shadow: 1px 1px #ead9ff;
+}
+
+input, textarea, select {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0 17px;
+  border: 2px solid #c9a3e9;
+  border-radius: 7px;
+  background: #fcf8ff;
+  font: inherit;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid var(--violet);
+}
+
+textarea {
+  min-height: 130px;
+}
+
+label {
+  font-weight: bold;
+  color: #59258b;
+  font-size: 14px;
+}
+
+button {
+  padding: 12px 18px;
+  border: 2px solid #4b1d75;
+  border-radius: 7px;
+  background: linear-gradient(#a66be0, #64299b);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #35104f;
+}
+
+button:hover {
+  filter: brightness(1.13);
+  transform: translateY(-1px);
+}
+
+button.secondary {
+  background: linear-gradient(#7442a9, #3a175e);
+}
+
+.notice {
+  padding: 13px;
+  background: #f5e8ff;
+  border-left: 5px solid var(--yellow);
+  border-radius: 5px;
+  margin: 15px 0;
+}
+
+#message {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  color: #775493;
+  padding: 25px;
+}
+
+@media(max-width:700px) {
+  header {
+    padding: 15px;
+  }
+
+  main {
+    padding: 12px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+}
 </style>
 </head>
 <body>
